@@ -140,7 +140,7 @@ class GCN(nn.Module):
         x = data.x
         edge_index = data.edge_index
         edge_attr = data.edge_attr
-
+        # each atom has representation of atom type and chirality
         h = self.x_embedding1(x[:,0]) + self.x_embedding2(x[:,1])
 
         for layer in range(self.num_layer):
@@ -151,11 +151,13 @@ class GCN(nn.Module):
             else:
                 h = F.dropout(F.relu(h), self.drop_ratio, training=self.training)
 
+        h_node = h # new
+        
         h = self.pool(h, data.batch)
         h = self.feat_lin(h)
         out = self.out_lin(h)
 
-        return h, out
+        return h_node, h # new
 
 
 if __name__ == "__main__":
