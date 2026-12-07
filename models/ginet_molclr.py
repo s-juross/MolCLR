@@ -110,8 +110,10 @@ class GINet(nn.Module):
             else:
                 h = F.dropout(F.relu(h), self.drop_ratio, training=self.training)
 
+        h_node = h # new
+        
         h = self.pool(h, data.batch)
         h = self.feat_lin(h)
         out = self.out_lin(h)
         
-        return h, out
+        return h_node, h # new
